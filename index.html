@@ -712,6 +712,89 @@ tail -f /var/log/auth.log | grep -i "failed\|invalid"</code></pre>
       <p>More writeups coming as I finish them. In the meantime, feel free to check out my <a href="#" data-goto="projects">projects</a> or <a href="#" data-goto="contact">get in touch</a>.</p>
       </div>
     </details>
+
+    <details class="post post-full post-accordion">
+      <summary class="post-summary">
+        <div class="post-head">
+          <span class="status published">Published</span>
+          <span class="post-date">1 min read</span>
+        </div>
+        <h3>Writing My First Sigma Rule <span class="expand-hint open-hint">click to expand ▾</span><span class="expand-hint close-hint">click to collapse ▴</span></h3>
+        <span class="post-tag">soc / detection engineering</span>
+        <p class="post-preview">Notes from working through TryHackMe's SOC Level 2 path — on the gap between knowing what a log looks like and knowing what to write a detection rule for.</p>
+      </summary>
+
+      <div class="post-body">
+      <p>Part of my SOC Level 2 roadmap right now is Splunk BOTS and Sigma rule writing. I'd read plenty of Sigma rules before, but reading one and writing one from scratch turned out to be two very different skills.</p>
+
+      <h4>The Setup</h4>
+      <p>Sigma is a generic, SIEM-agnostic format for writing detection logic — you describe the pattern you're looking for once, and it compiles down to whatever your backend actually speaks (Splunk SPL, Elastic, Sentinel, etc.). The pitch is "write it once, detect everywhere." The reality, at least for a first attempt, is "figure out exactly which log fields actually fire, then write it once."</p>
+
+      <h4>What Tripped Me Up</h4>
+      <ul class="post-list">
+        <li><strong>Field names aren't universal</strong> — the field you'd expect (like a process name) doesn't always match across log sources the way the Sigma spec examples suggest</li>
+        <li><strong>Too broad vs. too narrow</strong> — my first draft rule matched almost nothing; my second matched way too much. Tuning a detection is its own skill, separate from writing the YAML</li>
+        <li><strong>Context matters more than the match</strong> — a rule firing correctly is only half the job; knowing whether that activity is actually suspicious in context is the other half</li>
+      </ul>
+
+      <h4>Sample: A Basic Sigma Rule Skeleton</h4>
+      <p>Here's roughly the shape of a simple detection rule, structured to flag suspicious PowerShell execution:</p>
+      <pre class="codeblock"><code>title: Suspicious PowerShell Encoded Command
+status: experimental
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains:
+      - '-enc '
+      - '-EncodedCommand'
+  condition: selection
+level: medium</code></pre>
+      <p class="post-tip">Tip: start every rule with a narrow, high-confidence selection, then widen it only after you've confirmed what normal traffic looks like in your own environment.</p>
+
+      <h4>Next Up</h4>
+      <p>Still working through the rest of the SOC Level 2 path alongside Splunk BOTS data sets — more detection engineering notes as I go.</p>
+      </div>
+    </details>
+
+    <details class="post post-full post-accordion">
+      <summary class="post-summary">
+        <div class="post-head">
+          <span class="status published">Published</span>
+          <span class="post-date">2 min read</span>
+        </div>
+        <h3>Breaking Into AI Security: Notes from TryHackMe's AI Security Path <span class="expand-hint open-hint">click to expand ▾</span><span class="expand-hint close-hint">click to collapse ▴</span></h3>
+        <span class="post-tag">ai security / llm</span>
+        <p class="post-preview">TryHackMe rolled out a dedicated AI Security path recently, and it's become a genuinely good on-ramp into a field that didn't really have structured hands-on material a year ago.</p>
+      </summary>
+
+      <div class="post-body">
+      <p>AI security is a weird field to break into right now — there's a lot of theory floating around (prompt injection is everywhere in the news), but not a lot of structured, hands-on material. TryHackMe's new AI Security path is one of the first places I've found that actually walks through it room by room instead of just talking about it.</p>
+
+      <h4>The Path So Far</h4>
+      <ul class="post-list">
+        <li><strong>The Building Blocks of AI</strong> — a short, interactive room covering the fundamentals: how models are trained, what "inference" actually means, and the basic vocabulary the rest of the path assumes you know</li>
+        <li><strong>LLM Security</strong> — frames LLMs as an attack surface in two halves: data-based threats (membership inference, training data extraction) and model-based threats (the model's own behavior being manipulated or abused)</li>
+        <li><strong>Securing AI Systems</strong> — the most practical room so far. It has you map out an AI assistant's architecture, identify where the OWASP LLM Top 10 and MITRE ATLAS attack categories actually apply, and design trust boundaries around it</li>
+        <li><strong>AI Threat Modelling</strong> — covers prompt injection, data poisoning, and excessive agency — the last one being the "confused deputy" problem, where an AI system is granted more permissions or autonomy than it should safely have</li>
+      </ul>
+
+      <h4>The Concept That Clicked: Excessive Agency</h4>
+      <p>Most AI security writing focuses on prompt injection because it's flashy, but excessive agency is the one that actually worries me more. It's the classic confused-deputy problem wearing a new costume: an AI agent with legitimate access to internal APIs or documents can be tricked into misusing that access on someone else's behalf — not because the model was "hacked," but because it was never scoped tightly enough in the first place. The fix isn't a smarter model, it's smaller permissions.</p>
+
+      <h4>Reference Material Worth Bookmarking</h4>
+      <ul class="post-list">
+        <li><strong>MITRE ATLAS</strong> (atlas.mitre.org) — the ATT&amp;CK-style framework for adversarial threats against AI systems; good to skim just to recognize the terminology</li>
+        <li><strong>OWASP GenAI Security Project</strong> (genai.owasp.org) — home of the OWASP LLM Top 10, free to read, no account needed</li>
+      </ul>
+      <p class="post-tip">Tip: if you're coming from traditional appsec, map each new AI-specific threat back to something you already know — prompt injection rhymes with injection attacks, excessive agency rhymes with least-privilege violations. The underlying security principles haven't changed; the attack surface has.</p>
+
+      <h4>Next Up</h4>
+      <p>Working through the rest of the path, then pairing it with the OWASP LLM Top 10 directly against a project to see how the threat categories actually show up in practice.</p>
+      </div>
+    </details>
   </section>
 
   <!-- ============ CONTACT ============ -->
