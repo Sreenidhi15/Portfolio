@@ -803,6 +803,38 @@ level: medium</code></pre>
       <p>Working through the rest of the path, then pairing it with the OWASP LLM Top 10 directly against a project to see how the threat categories actually show up in practice.</p>
       </div>
     </details>
+
+    <details class="post post-full post-accordion">
+      <summary class="post-summary">
+        <div class="post-head">
+          <span class="status published">Published</span>
+          <span class="post-date">Dec 2026 · 2 min read</span>
+        </div>
+        <h3>My First Robot Hackathon: Controlling a Robot Arm Over a Phone Call <span class="expand-hint open-hint">click to expand ▾</span><span class="expand-hint close-hint">click to collapse ▴</span></h3>
+        <span class="post-tag">hackathon / robotics security</span>
+        <p class="post-preview">I'd never worked with a robot before this hackathon. Our team built a robot arm you control by phone call, with no mobile internet on the device, and it changed how I think about where security fits in.</p>
+      </summary>
+
+      <div class="post-body">
+      <p>This was my first time working with robots. I come from a cybersecurity background, and I joined the hackathon to learn how robots actually work, so I could understand how security applies to them.</p>
+
+      <h4>What We Built</h4>
+      <p>A robot arm controlled by a phone call, with no mobile internet connection on the device. Our team put together a pipeline of a few pieces:</p>
+      <ul class="post-list">
+        <li><strong>Voice</strong> — Cartesia handled the spoken side of the call</li>
+        <li><strong>Decisions</strong> — Claude Opus decided what the arm should do from what the caller asked</li>
+        <li><strong>Connectivity</strong> — a Cloudflare tunnel linked the arm to the outside world</li>
+        <li><strong>Verification</strong> — a camera check confirmed the result</li>
+      </ul>
+
+      <h4>Where It Happened</h4>
+      <p>The hackathon ran at FabLab Kendall, with Revolute volunteers helping bring the community together. Thank you to Jay Dungarani, my teammate, and to Nancy Rui Ouyang, Shivam Chopra, Siddhi Sanjay More, Raj Harshit Srirangam, Mark Robinson and the Revolute volunteers.</p>
+
+      <h4>The Security Angle</h4>
+      <p>Once a voice or a phone call can move a physical arm, every input channel becomes part of the attack surface. The same ideas I use elsewhere carry over: scope what the system is allowed to do, check what it is told, and verify what it actually did. A camera check after the action is one example of that last step.</p>
+      <p class="post-tip">Tip: if you come from software security, a hardware hackathon is a fast way to see why input validation and least privilege matter more when the output is a moving machine.</p>
+      </div>
+    </details>
   </section>
 
   <!-- ============ CONTACT ============ -->
