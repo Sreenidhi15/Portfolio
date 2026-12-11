@@ -819,16 +819,18 @@ level: medium</code></pre>
       <p>This was my first time working with robots. I come from a cybersecurity background, and I joined the hackathon to learn how robots actually work, so I could understand how security applies to them.</p>
 
       <h4>What We Built</h4>
-      <p>A robot arm controlled by a phone call, with no mobile internet connection on the device. Our team put together a pipeline of a few pieces:</p>
+      <p>An eight-hour build at Revolute v1.11: Physical AI Thanksgivathon. Our team built a robot arm controlled through a dashboard or a cellular phone call, so the caller needs no app and no mobile internet. A voice agent takes the request, the arm picks up the item, and a camera checks the result and triggers a retry if it missed. Our demo still relied on cloud connectivity at the system end. The pieces:</p>
       <ul class="post-list">
         <li><strong>Voice</strong> — Cartesia handled the spoken side of the call</li>
         <li><strong>Decisions</strong> — Claude Opus decided what the arm should do from what the caller asked</li>
         <li><strong>Connectivity</strong> — a Cloudflare tunnel linked the arm to the outside world</li>
-        <li><strong>Verification</strong> — a camera check confirmed the result</li>
+        <li><strong>Verification</strong> — a camera check confirmed the result and triggered a retry on a miss</li>
       </ul>
 
       <h4>Where It Happened</h4>
       <p>We built this together as a team with Jay Dungarani. Huge thanks to Nancy Rui Ouyang, Shivam Chopra, Siddhi Sanjay More, Raj Harshit Srirangam, Mark Robinson and the Revolute volunteers for bringing the community together, and to FabLab Kendall for the space.</p>
+
+      <p><a class="link" href="https://revolutehack.com/projects/v1-11-entry-3/" target="_blank" rel="noopener">View the project →</a></p>
 
       <h4>The Security Angle</h4>
       <p>Once a voice or a phone call can move a physical arm, every input channel becomes part of the attack surface. The same ideas I use elsewhere carry over: scope what the system is allowed to do, check what it is told, and verify what it actually did. A camera check after the action is one example of that last step.</p>
