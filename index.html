@@ -603,12 +603,12 @@
         <div class="stack"><span>C</span><span>Linux</span><span>NIST 800-53</span></div>
       </div>
 
-      <div class="card tag-offensive" data-tags="offensive" data-href="https://github.com/Sreenidhi15/SOC-Home-Lab">
-        <span class="tag">Offensive Security</span>
-        <h3>SOC Home Lab — Active Directory Attack &amp; Detection</h3>
+      <div class="card tag-published" data-tags="grc" data-href="https://github.com/Sreenidhi15/SOC-Home-Lab">
+        <span class="tag">Defensive / SOC</span>
+        <h3>SOC Home Lab — Active Directory Attack Detection &amp; SIEM Monitoring</h3>
         <span class="date">Dec 2025 – Feb 2026</span>
-        <p>A self-built Active Directory environment for practicing common AD attack chains and the corresponding blue-team detections, from initial access through privilege escalation.</p>
-        <div class="stack"><span>Active Directory</span><span>Detection Engineering</span></div>
+        <p>A VMware-based SOC lab with a Windows Active Directory domain, a Windows 10 endpoint forwarding logs to Splunk Enterprise via Universal Forwarder, and a Kali attacker simulating brute-force attacks with Hydra. Includes custom detection rules and alerting for suspicious authentication activity, a real-time Splunk dashboard, and incident response practice aligned to MITRE ATT&amp;CK.</p>
+        <div class="stack"><span>Splunk</span><span>Active Directory</span><span>Hydra</span><span>MITRE ATT&amp;CK</span></div>
       </div>
 
       <div class="card tag-firmware" data-tags="firmware ai-security" data-href="https://github.com/Sreenidhi15/Adaptive-Reconciliation-Based-Post-Quantum-Key-Exchange-for-Energy-Efficient-IoT-Networks">
@@ -624,6 +624,14 @@
         <h3>AI-Powered Elder Fraud Detection Pipeline</h3>
         <p>A detection pipeline for elder financial exploitation that flags account takeover, romance and grandparent scams, tech support scams, and phishing-enabled credential resets before funds leave the account — applying the same class of unsupervised anomaly detection used in enterprise SOCs to a population that rarely has access to that tooling.</p>
         <div class="stack"><span>Python</span><span>scikit-learn</span><span>Isolation Forest</span><span>pandas</span></div>
+      </div>
+
+      <div class="card tag-grc" data-tags="grc" data-href="https://github.com/Sreenidhi15/iam-access-governance-lab">
+        <span class="tag">IAM / GRC</span>
+        <h3>Identity Lifecycle &amp; Access Governance Lab</h3>
+        <span class="date">Nov 2026</span>
+        <p>An identity governance programme for a simulated enterprise: joiner/mover/leaver automation across Active Directory and Microsoft Entra ID, ten automated control tests mapped to ISO/IEC 27001:2022, NIST SP 800-53 r5 and SOC 2, and access review campaigns that execute their revocations. Everything writes to a hash-chained audit trail with an integrity-verified evidence pack. In the committed sample run, findings dropped from 41 to 22 and critical findings from 13 to 1, with 60 Pester tests passing in CI. Lab simulation, not production work.</p>
+        <div class="stack"><span>PowerShell</span><span>Entra ID</span><span>ISO 27001</span><span>NIST 800-53</span><span>SOC 2</span></div>
       </div>
 
       <div class="card tag-grc" data-tags="grc ai-security" data-href="https://github.com/Sreenidhi15/SecureForGood">
